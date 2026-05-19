@@ -419,26 +419,25 @@
   }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
   revealElements.forEach(el => observer.observe(el));
   
-  // Helper: generic order handler – replace with actual Digistore24 links
-  function handleOrder(productName) {
-    // you can replace these with real checkout links from Digistore24
+  // Helper: generic order handler - replace with actual Digistore24 links
+function handleOrder(productName) {
+    // Replace these with your real Digistore24 affiliate links
     const productLinks = {
-     const productLinks = {
-  mealplan: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",
-  forbidden: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",
-  bundle: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/"
-};
+        mealplan: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",
+        forbidden: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",
+        bundle: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/"
+    };
     let targetUrl = productLinks.mealplan;
     if (productName === 'forbidden') targetUrl = productLinks.forbidden;
     if (productName === 'bundle') targetUrl = productLinks.bundle;
     window.open(targetUrl, '_blank');
-  }
+}
 
-  // Bind events
-  document.getElementById('orderBtn1')?.addEventListener('click', (e) => { e.preventDefault(); handleOrder('mealplan'); });
-  document.getElementById('orderBtn2')?.addEventListener('click', (e) => { e.preventDefault(); handleOrder('forbidden'); });
-  document.getElementById('orderBtn3')?.addEventListener('click', (e) => { e.preventDefault(); handleOrder('forbidden'); });
-  document.getElementById('mainCtaBtn')?.addEventListener('click', (e) => { e.preventDefault(); handleOrder('bundle'); });
+// Bind events
+document.getElementById('orderBtn1').addEventListener('click', (e) => { e.preventDefault(); handleOrder('mealplan'); });
+document.getElementById('orderBtn2').addEventListener('click', (e) => { e.preventDefault(); handleOrder('forbidden'); });
+document.getElementById('orderBtn3').addEventListener('click', (e) => { e.preventDefault(); handleOrder('forbidden'); });
+document.getElementById('mainCtaBtn').addEventListener('click', (e) => { e.preventDefault(); handleOrder('bundle'); });
 
   // additional floating animation delay for some emojis (already set)
   // Also add a small parallax effect for fun: not needed but stable
