@@ -423,10 +423,11 @@
   function handleOrder(productName) {
     // you can replace these with real checkout links from Digistore24
     const productLinks = {
-      mealplan: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/", // example main 15 keto pack
-      forbidden: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",  // replace with real "Forbidden Keto Code" link
-      bundle: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/"
-    };
+     const productLinks = {
+  mealplan: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",
+  forbidden: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/",
+  bundle: "https://www.checkout-ds24.com/redir/630880/pelekhalogistics2025f275/"
+};
     let targetUrl = productLinks.mealplan;
     if (productName === 'forbidden') targetUrl = productLinks.forbidden;
     if (productName === 'bundle') targetUrl = productLinks.bundle;
